@@ -73,36 +73,36 @@ export default function MyProgress({ stats }: MyProgressProps) {
       {/* Analytics stats metrics row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         
-        <div className="p-5 border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl text-left shadow-sm flex flex-col justify-between h-28">
+        <div className="p-5 border border-slate-800 bg-slate-900 rounded-3xl text-left shadow-lg shadow-black/10 flex flex-col justify-between h-28">
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total XP</span>
-          <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 font-mono flex items-center gap-1.5">
-            <Zap className="w-5 h-5 text-indigo-500 animate-pulse" />
+          <h3 className="text-2xl font-black text-white font-mono flex items-center gap-1.5">
+            <Zap className="w-5 h-5 text-indigo-400 animate-pulse" />
             {stats.xp}
           </h3>
           <span className="text-[10px] text-slate-400">Decomposing schemas yields score</span>
         </div>
 
-        <div className="p-5 border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl text-left shadow-sm flex flex-col justify-between h-28">
+        <div className="p-5 border border-slate-800 bg-slate-900 rounded-3xl text-left shadow-lg shadow-black/10 flex flex-col justify-between h-28">
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Exercises Done</span>
-          <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 font-mono flex items-center gap-1.5">
-            <Trophy className="w-5 h-5 text-amber-500" />
+          <h3 className="text-2xl font-black text-white font-mono flex items-center gap-1.5">
+            <Trophy className="w-5 h-5 text-amber-400" />
             {stats.exercisesCompleted}
           </h3>
           <span className="text-[10px] text-slate-400">Completed 3NF scenarios</span>
         </div>
 
-        <div className="p-5 border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl text-left shadow-sm flex flex-col justify-between h-28">
+        <div className="p-5 border border-slate-800 bg-slate-900 rounded-3xl text-left shadow-lg shadow-black/10 flex flex-col justify-between h-28">
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Daily Streak</span>
-          <h3 className="text-2xl font-black text-slate-800 dark:text-slate-100 font-mono flex items-center gap-1.5">
+          <h3 className="text-2xl font-black text-white font-mono flex items-center gap-1.5">
             <Flame className="w-5 h-5 text-rose-500" />
             {stats.streak} Days
           </h3>
           <span className="text-[10px] text-slate-400">Active normalization daily streaks</span>
         </div>
 
-        <div className="p-5 border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl text-left shadow-sm flex flex-col justify-between h-28">
+        <div className="p-5 border border-slate-800 bg-slate-900 rounded-3xl text-left shadow-lg shadow-black/10 flex flex-col justify-between h-28">
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Status</span>
-          <h3 className="text-sm font-black text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full font-mono uppercase w-fit">
+          <h3 className="text-sm font-black text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full font-mono uppercase w-fit">
             Academic Scholar
           </h3>
           <span className="text-[10px] text-slate-400">Authenticated via LocalStorage</span>
@@ -111,13 +111,13 @@ export default function MyProgress({ stats }: MyProgressProps) {
       </div>
 
       {/* Unlock achievements grid card catalog */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
         <div>
-          <h3 className="font-black text-slate-800 dark:text-slate-100 text-lg flex items-center gap-1.5">
-            <Award className="w-5 h-5 text-indigo-500" />
+          <h3 className="font-black text-white text-lg flex items-center gap-1.5">
+            <Award className="w-5 h-5 text-indigo-400" />
             Unlockable Scholastic Achievements
           </h3>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             Unlocks automatically as you gather experience points and finalize normal form decompositions:
           </p>
         </div>
@@ -130,26 +130,26 @@ export default function MyProgress({ stats }: MyProgressProps) {
                 key={ach.id} 
                 className={`p-4 border rounded-2xl flex items-center gap-4 transition-all ${
                   isUnlocked 
-                    ? 'border-emerald-200 bg-emerald-500/5 dark:bg-emerald-900/10 text-slate-800 dark:text-slate-100'
-                    : 'border-slate-100 dark:border-slate-800 bg-slate-50 opacity-55'
+                    ? 'border-emerald-500/20 bg-emerald-500/5 text-slate-105'
+                    : 'border-slate-800 bg-slate-950/40 opacity-40'
                 }`}
               >
-                <div className={`p-3 bg-white border rounded-xl flex items-center justify-center text-lg ${
-                  isUnlocked ? 'border-emerald-350 text-emerald-600' : 'border-slate-200 text-slate-400'
+                <div className={`p-3 bg-slate-950 border rounded-xl flex items-center justify-center text-lg ${
+                  isUnlocked ? 'border-emerald-500/30 text-emerald-400' : 'border-slate-800 text-slate-500'
                 }`}>
                   {ach.icon === '🔑' ? '🔑' : ach.icon === '⚡' ? '⚡' : ach.icon === '🎓' ? '🎓' : '🏆'}
                 </div>
                 
                 <div className="space-y-1">
-                  <h4 className="text-xs font-black flex items-center gap-1.5">
+                  <h4 className="text-xs font-black flex items-center gap-1.5 text-white">
                     {ach.title}
                     {isUnlocked && (
-                      <span className="text-[9px] bg-emerald-500/15 text-emerald-600 font-bold uppercase py-0.5 px-1.5 rounded">
+                      <span className="text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold uppercase py-0.5 px-1.5 rounded">
                         UNLOCKED
                       </span>
                     )}
                   </h4>
-                  <p className="text-[11px] leading-normal text-slate-500">{ach.description}</p>
+                  <p className="text-[11px] leading-normal text-slate-400">{ach.description}</p>
                 </div>
               </div>
             );

@@ -127,13 +127,13 @@ export default function Sandbox() {
     <div className="space-y-6">
       
       {/* Sandbox Header Explanation */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-[#0f172a] border border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-            <Activity className="w-5 h-5 text-indigo-500" />
+          <h2 className="text-xl font-bold text-white flex items-center gap-1.5">
+            <Activity className="w-5 h-5 text-indigo-400" />
             Normalization Sandbox Laboratory
           </h2>
-          <p className="text-xs text-slate-500 leading-normal max-w-2xl">
+          <p className="text-xs text-slate-400 leading-normal max-w-2xl">
             Analyze arbitrary schemas! Input any list of attributes and functional dependencies, and watch the system determine normal forms, identify partial and transitive dependencies, and compute candidate keys dynamically.
           </p>
         </div>
@@ -143,19 +143,19 @@ export default function Sandbox() {
           <span className="text-[10px] uppercase font-bold text-slate-400">Presets:</span>
           <button 
             onClick={() => loadPresettedSchema('orders')}
-            className="px-2.5 py-1 text-[11px] font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl hover:bg-slate-50 transition-all font-mono text-slate-600 dark:text-slate-200"
+            className="px-2.5 py-1 text-[11px] font-bold border border-slate-800 bg-slate-900 rounded-xl hover:bg-slate-800 transition-all font-mono text-slate-350"
           >
             Orders Case
           </button>
           <button 
             onClick={() => loadPresettedSchema('courses')}
-            className="px-2.5 py-1 text-[11px] font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl hover:bg-slate-50 transition-all font-mono text-slate-600 dark:text-slate-200"
+            className="px-2.5 py-1 text-[11px] font-bold border border-slate-800 bg-slate-900 rounded-xl hover:bg-slate-800 transition-all font-mono text-slate-350"
           >
             Uni Case
           </button>
           <button 
             onClick={() => loadPresettedSchema('deliveries')}
-            className="px-2.5 py-1 text-[11px] font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl hover:bg-slate-50 transition-all font-mono text-slate-600 dark:text-slate-200"
+            className="px-2.5 py-1 text-[11px] font-bold border border-slate-800 bg-slate-900 rounded-xl hover:bg-slate-800 transition-all font-mono text-slate-350"
           >
             Logistics
           </button>
@@ -168,7 +168,7 @@ export default function Sandbox() {
         <div className="lg:col-span-4 space-y-6">
           
           {/* Attributes setup card */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
+          <div className="bg-[#0f172a] border border-slate-800 rounded-3xl p-5 shadow-xl space-y-4 font-normal">
             <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">1. Attributes Catalog</h4>
             
             {/* Input list */}
@@ -179,11 +179,11 @@ export default function Sandbox() {
                 value={newAttr}
                 onChange={(e) => setNewAttr(e.target.value.replace(/[^a-zA-Z0-9_]/g, ''))}
                 onKeyDown={(e) => e.key === 'Enter' && addAttribute()}
-                className="flex-grow p-2.5 px-3 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50/50 dark:bg-slate-950 text-xs font-mono text-slate-800 dark:text-slate-200 outline-none focus:border-indigo-500 transition-all"
+                className="flex-grow p-2.5 px-3 border border-slate-800 rounded-xl bg-slate-950/40 text-xs font-mono text-slate-200 outline-none focus:border-indigo-500 transition-all"
               />
               <button
                 onClick={addAttribute}
-                className="p-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition"
+                className="p-2.5 bg-indigo-650 text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 rounded-xl hover:bg-indigo-600 hover:text-white transition cursor-pointer"
                 title="Add attribute"
               >
                 <Plus className="w-4 h-4" />
@@ -195,12 +195,12 @@ export default function Sandbox() {
               {attributes.map(attr => (
                 <span 
                   key={attr} 
-                  className="px-2.5 py-1 text-xs font-mono bg-indigo-500/5 text-slate-700 dark:text-slate-200 border border-slate-150 dark:border-slate-800 rounded-xl flex items-center gap-1 hover:border-rose-450 group transition duration-150"
+                  className="px-2.5 py-1 text-xs font-mono bg-slate-950/40 text-slate-300 border border-slate-800 rounded-xl flex items-center gap-1 hover:border-indigo-550 group transition duration-155"
                 >
                   <span>{attr}</span>
                   <button 
                     onClick={() => removeAttribute(attr)}
-                    className="text-slate-300 hover:text-rose-500 ml-1 opacity-60 hover:opacity-100 transition-all"
+                    className="text-slate-400 hover:text-rose-500 ml-1 opacity-60 hover:opacity-100 transition-all cursor-pointer"
                     title="Remove"
                   >
                     ×
@@ -211,16 +211,16 @@ export default function Sandbox() {
           </div>
 
           {/* Functional Dependencies Setup card */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-5 shadow-sm space-y-4">
+          <div className="bg-[#0f172a] border border-slate-800 rounded-3xl p-5 shadow-xl space-y-4">
             <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">2. Mappings Editor (FDs)</h4>
             
             {/* Composer grids */}
-            <div className="space-y-4 border border-slate-50 dark:border-slate-850 p-4 rounded-2xl bg-slate-50/20">
+            <div className="space-y-4 border border-slate-800/80 p-4 rounded-2xl bg-slate-950/30">
               <div className="grid grid-cols-2 gap-4">
                 {/* LHS Selector Checklist */}
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 block mb-1.5 uppercase font-mono">determiners (LHS)</span>
-                  <div className="space-y-1 h-28 overflow-y-auto border border-slate-150 dark:border-slate-850 bg-white dark:bg-slate-900 rounded-xl p-2">
+                  <span className="text-[10px] font-bold text-slate-500 block mb-1.5 uppercase font-mono">determiners (LHS)</span>
+                  <div className="space-y-1 h-28 overflow-y-auto border border-slate-800 bg-slate-900 rounded-xl p-2">
                     {attributes.map(attr => {
                       const isChecked = fdLhsSelected.includes(attr);
                       return (
@@ -233,9 +233,9 @@ export default function Sandbox() {
                                 isChecked ? prev.filter(p => p !== attr) : [...prev, attr]
                               );
                             }}
-                            className="w-3.5 h-3.5 accent-indigo-600 rounded"
+                            className="w-3.5 h-3.5 accent-indigo-650 rounded"
                           />
-                          <span className={isChecked ? 'font-bold text-indigo-600' : 'text-slate-600'}>{attr}</span>
+                          <span className={isChecked ? 'font-bold text-indigo-400' : 'text-slate-400'}>{attr}</span>
                         </label>
                       );
                     })}
@@ -244,8 +244,8 @@ export default function Sandbox() {
 
                 {/* RHS Selector Checklist */}
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 block mb-1.5 uppercase font-mono">determines (RHS)</span>
-                  <div className="space-y-1 h-28 overflow-y-auto border border-slate-150 dark:border-slate-850 bg-white dark:bg-slate-900 rounded-xl p-2">
+                  <span className="text-[10px] font-bold text-slate-500 block mb-1.5 uppercase font-mono">determines (RHS)</span>
+                  <div className="space-y-1 h-28 overflow-y-auto border border-slate-800 bg-slate-900 rounded-xl p-2">
                     {attributes.map(attr => {
                       const isChecked = fdRhsSelected.includes(attr);
                       return (
@@ -258,9 +258,9 @@ export default function Sandbox() {
                                 isChecked ? prev.filter(p => p !== attr) : [...prev, attr]
                               );
                             }}
-                            className="w-3.5 h-3.5 accent-indigo-600 rounded"
+                            className="w-3.5 h-3.5 accent-indigo-650 rounded"
                           />
-                          <span className={isChecked ? 'font-bold text-indigo-600' : 'text-slate-600'}>{attr}</span>
+                          <span className={isChecked ? 'font-bold text-indigo-400' : 'text-slate-400'}>{attr}</span>
                         </label>
                       );
                     })}
@@ -270,7 +270,7 @@ export default function Sandbox() {
 
               <button
                 onClick={addFd}
-                className="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition"
+                className="w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1 transition shadow-lg shadow-indigo-600/10 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Functional Dependency
@@ -281,7 +281,7 @@ export default function Sandbox() {
             <div className="space-y-1.5">
               <span className="text-[10px] font-bold text-slate-450 block uppercase font-mono">Active Mapped Dependencies list ({fds.length})</span>
               {fds.length === 0 ? (
-                <div className="py-4 text-center text-slate-400 text-xs italic">
+                <div className="py-4 text-center text-slate-500 text-xs italic">
                   No dependencies specified yet.
                 </div>
               ) : (
@@ -289,19 +289,19 @@ export default function Sandbox() {
                   {fds.map(fd => (
                     <div 
                       key={fd.id} 
-                      className="p-2 border border-slate-100 dark:border-slate-800 rounded-xl bg-slate-50/50 dark:bg-slate-950 flex items-center justify-between text-[11px] font-mono"
+                      className="p-2 border border-slate-800 rounded-xl bg-slate-950/40 flex items-center justify-between text-[11px] font-mono"
                     >
                       <div className="flex items-center gap-1 flex-wrap">
-                        <span className="font-bold text-slate-755">&#123;{fd.lhs.join(', ')}&#125;</span>
-                        <span className="text-slate-400">→</span>
-                        <span className="text-indigo-600 font-bold">&#123;{fd.rhs.join(', ')}&#125;</span>
+                        <span className="font-bold text-slate-305">&#123;{fd.lhs.join(', ')}&#125;</span>
+                        <span className="text-slate-500">→</span>
+                        <span className="text-indigo-400 font-bold">&#123;{fd.rhs.join(', ')}&#125;</span>
                       </div>
                       <button 
                         onClick={() => removeFd(fd.id)}
-                        className="text-slate-400 hover:text-rose-500 p-1 rounded-md"
+                        className="text-slate-400 hover:text-rose-455 p-1 rounded-md cursor-pointer text-slate-500 hover:text-rose-400"
                         title="Delete Dependency"
                       >
-                        <Trash2 className="w-3 h-3" />
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   ))}
@@ -320,10 +320,10 @@ export default function Sandbox() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             {/* Normal form status dial */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between h-48">
+            <div className="bg-[#0f172a] border border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col justify-between h-48">
               <div>
                 <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Evaluation Result</span>
-                <h3 className="font-extrabold text-slate-800 dark:text-slate-200 mt-1">Highest Normal Form</h3>
+                <h3 className="font-extrabold text-white mt-1">Highest Normal Form</h3>
               </div>
               
               <div className={`p-4 rounded-2xl border ${getNormalFormLabel().color} font-mono text-center font-black text-sm`}>
@@ -331,20 +331,20 @@ export default function Sandbox() {
               </div>
 
               <div className="text-[10px] text-slate-400 leading-normal flex items-center gap-1">
-                <Info className="w-3 h-3 flex-shrink-0 text-slate-400" />
+                <Info className="w-3 h-3 flex-shrink-0 text-slate-450" />
                 Assumes atomic cells (1NF base) inside sandbox.
               </div>
             </div>
 
             {/* Candidate keys detector */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between h-48">
+            <div className="bg-[#0f172a] border border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col justify-between h-48">
               <div>
                 <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Candidate Keys Resolver</span>
-                <h3 className="font-extrabold text-slate-800 dark:text-slate-200 mt-1">Computed Candidate Keys</h3>
+                <h3 className="font-extrabold text-white mt-1">Computed Candidate Keys</h3>
               </div>
 
               {candidateKeys.length === 0 ? (
-                <div className="py-2 italic text-slate-400 text-xs text-center border border-dashed rounded-xl border-slate-200">
+                <div className="py-2 italic text-slate-500 text-xs text-center border border-dashed rounded-xl border-slate-800">
                   Calculating Candidate Keys... (Requires valid FDs)
                 </div>
               ) : (
@@ -352,7 +352,7 @@ export default function Sandbox() {
                   {candidateKeys.map((key, kIdx) => (
                     <span 
                       key={kIdx} 
-                      className="px-3 py-1 bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-350 dark:border-amber-800 rounded-xl text-xs font-mono font-bold flex items-center gap-1 shadow-sm"
+                      className="px-3 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-xl text-xs font-mono font-bold flex items-center gap-1 shadow-sm"
                     >
                       <Key className="w-3.5 h-3.5" />
                       &#123;{key.join(', ')}&#125;
@@ -361,7 +361,7 @@ export default function Sandbox() {
                 </div>
               )}
 
-              <p className="text-[10px] text-slate-400 leading-normal leading-normal">
+              <p className="text-[10px] text-slate-450 leading-normal">
                 Minimal attributes whose closure captures all other variables.
               </p>
             </div>
@@ -369,17 +369,17 @@ export default function Sandbox() {
           </div>
 
           {/* Sandbox Violations panel */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 shadow-sm space-y-4">
+          <div className="bg-[#0f172a] border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
             <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">Normal Form Violations Audit</h4>
             
             <div className="space-y-2">
               {/* 2NF */}
               {!normalizationDetails.is2NF ? (
-                <div className="p-4 border border-rose-100 dark:border-slate-800 bg-rose-50/30 dark:bg-slate-900 rounded-2xl flex gap-3">
-                  <ShieldAlert className="w-5 h-5 text-rose-500 flex-shrink-0" />
-                  <div className="space-y-1 text-xs">
-                    <span className="font-extrabold text-rose-700 dark:text-rose-455 block">Partial Dependencies Violating 2NF ({normalizationDetails.violations2NF.length})</span>
-                    <ul className="list-disc list-inside space-y-1 text-slate-500 py-1 font-mono text-[11px]">
+                <div className="p-4 border border-rose-500/20 bg-rose-950/20 rounded-2xl flex gap-3">
+                  <ShieldAlert className="w-5 h-5 text-rose-455 flex-shrink-0" />
+                  <div className="space-y-1 text-xs text-slate-350">
+                    <span className="font-extrabold text-rose-400 block">Partial Dependencies Violating 2NF ({normalizationDetails.violations2NF.length})</span>
+                    <ul className="list-disc list-inside space-y-1 text-slate-400 py-1 font-mono text-[11px]">
                       {normalizationDetails.explanation2NF.map((exp, idx) => (
                         <li key={idx} className="leading-normal">{exp}</li>
                       ))}
@@ -387,19 +387,19 @@ export default function Sandbox() {
                   </div>
                 </div>
               ) : (
-                <div className="p-4 border border-emerald-100 dark:border-slate-800 bg-emerald-50/10 rounded-2xl flex gap-3 text-xs items-center text-emerald-800 dark:text-emerald-400 font-semibold">
-                  <ShieldCheck className="w-5 h-5 text-emerald-500" />
+                <div className="p-4 border border-emerald-900/30 bg-emerald-950/15 rounded-2xl flex gap-3 text-xs items-center text-emerald-400 font-semibold">
+                  <ShieldCheck className="w-5 h-5 text-emerald-450" />
                   No 2NF Partial Dependencies detected. Excellent!
                 </div>
               )}
 
               {/* 3NF */}
               {normalizationDetails.is2NF && !normalizationDetails.is3NF ? (
-                <div className="p-4 border border-rose-100 dark:border-slate-800 bg-rose-50/30 dark:bg-slate-900 rounded-2xl flex gap-3">
-                  <ShieldAlert className="w-5 h-5 text-rose-500 flex-shrink-0" />
-                  <div className="space-y-1 text-xs">
-                    <span className="font-extrabold text-rose-700 dark:text-rose-455 block">Transitive Dependencies Violating 3NF ({normalizationDetails.violations3NF.length})</span>
-                    <ul className="list-disc list-inside space-y-1 text-slate-500 py-1 font-mono text-[11px]">
+                <div className="p-4 border border-rose-500/20 bg-rose-950/20 rounded-2xl flex gap-3">
+                  <ShieldAlert className="w-5 h-5 text-rose-455 flex-shrink-0" />
+                  <div className="space-y-1 text-xs text-slate-350">
+                    <span className="font-extrabold text-rose-400 block">Transitive Dependencies Violating 3NF ({normalizationDetails.violations3NF.length})</span>
+                    <ul className="list-disc list-inside space-y-1 text-slate-400 py-1 font-mono text-[11px]">
                       {normalizationDetails.explanation3NF.map((exp, idx) => (
                         <li key={idx} className="leading-normal">{exp}</li>
                       ))}
@@ -407,8 +407,8 @@ export default function Sandbox() {
                   </div>
                 </div>
               ) : normalizationDetails.is2NF ? (
-                <div className="p-4 border border-emerald-100 dark:border-slate-800 bg-emerald-50/10 rounded-2xl flex gap-3 text-xs items-center text-emerald-800 dark:text-emerald-400 font-semibold">
-                  <ShieldCheck className="w-5 h-5 text-emerald-500" />
+                <div className="p-4 border border-emerald-900/30 bg-emerald-950/15 rounded-2xl flex gap-3 text-xs items-center text-emerald-400 font-semibold">
+                  <ShieldCheck className="w-5 h-5 text-emerald-450" />
                   No 3NF Transitive Dependencies detected. Full 3NF compliance!
                 </div>
               ) : null}

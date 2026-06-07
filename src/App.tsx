@@ -85,21 +85,21 @@ export default function App() {
   const level = Math.floor(stats.xp / 100) + 1;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col justify-between selection:bg-indigo-500/20 selection:indigo-900">
+    <div className="dark min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col justify-between selection:bg-indigo-500/30 selection:text-indigo-100">
       
       {/* Top Professional Navigation Bar */}
-      <header className="bg-white border-b border-slate-100 sticky top-0 z-40 shadow-xs">
+      <header className="bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 shadow-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           
           {/* Logo / Brand */}
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-650/20">
+            <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/20">
               <GraduationCap className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-md font-black tracking-tight text-slate-900 flex items-center gap-2">
+              <h1 className="text-md font-black tracking-tight text-white flex items-center gap-2">
                 Database Normalization Studio
-                <span className="text-[10px] font-bold text-indigo-650 bg-indigo-50 border border-indigo-100 px-1.5 py-0.5 rounded-full font-mono uppercase">
+                <span className="text-[10px] font-bold text-indigo-400 bg-indigo-950/40 border border-indigo-900/30 px-1.5 py-0.5 rounded-full font-mono uppercase">
                   Beta v1.0
                 </span>
               </h1>
@@ -109,13 +109,13 @@ export default function App() {
 
           {/* User Status Badges */}
           <div className="flex gap-2 items-center">
-            <div className="bg-slate-50 border border-slate-150 px-3 py-1.5 rounded-2xl flex items-center gap-2 text-xs">
+            <div className="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-2xl flex items-center gap-2 text-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-              <span className="font-bold text-slate-500 font-mono">Scholastic Level {level}</span>
+              <span className="font-bold text-slate-300 font-mono">Scholastic Level {level}</span>
             </div>
-            <div className="bg-indigo-600/5 border border-indigo-200/50 px-3 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs">
-              <Zap className="w-3.5 h-3.5 text-indigo-600 animate-pulse" />
-              <span className="font-extrabold text-indigo-650 font-mono">{stats.xp} XP</span>
+            <div className="bg-indigo-950/40 border border-indigo-900/40 px-3 py-1.5 rounded-2xl flex items-center gap-1.5 text-xs">
+              <Zap className="w-3.5 h-3.5 text-indigo-400 animate-pulse" />
+              <span className="font-extrabold text-indigo-300 font-mono">{stats.xp} XP</span>
             </div>
           </div>
 
@@ -126,13 +126,13 @@ export default function App() {
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         
         {/* Tab Buttons selection row */}
-        <div className="flex bg-slate-200/40 p-1.5 rounded-2xl border border-slate-200/50 w-full sm:w-fit gap-1 overflow-x-auto">
+        <div className="flex bg-[#0f172a] p-1.5 rounded-2xl border border-slate-800 w-full sm:w-fit gap-1 overflow-x-auto">
           <button
             onClick={() => setActiveTab('practice')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 select-none ${
               activeTab === 'practice'
-                ? 'bg-white shadow text-indigo-600 border border-slate-200/10'
-                : 'text-slate-500 hover:bg-white/40 hover:text-slate-600'
+                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/10 border border-indigo-500/20'
+                : 'text-slate-400 hover:bg-slate-850 hover:text-slate-200'
             }`}
           >
             <Compass className="w-4 h-4" />
@@ -143,8 +143,8 @@ export default function App() {
             onClick={() => setActiveTab('sandbox')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 select-none ${
               activeTab === 'sandbox'
-                ? 'bg-white shadow text-indigo-600 border border-slate-200/10'
-                : 'text-slate-500 hover:bg-white/40 hover:text-slate-600'
+                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/10 border border-indigo-500/20'
+                : 'text-slate-400 hover:bg-slate-850 hover:text-slate-200'
             }`}
           >
             <Layers className="w-4 h-4" />
@@ -155,8 +155,8 @@ export default function App() {
             onClick={() => setActiveTab('textbook')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 select-none ${
               activeTab === 'textbook'
-                ? 'bg-white shadow text-indigo-600 border border-slate-200/10'
-                : 'text-slate-500 hover:bg-white/40 hover:text-slate-600'
+                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/10 border border-indigo-500/20'
+                : 'text-slate-400 hover:bg-slate-850 hover:text-slate-200'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -167,8 +167,8 @@ export default function App() {
             onClick={() => setActiveTab('progress')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0 select-none ${
               activeTab === 'progress'
-                ? 'bg-white shadow text-indigo-600 border border-slate-200/10'
-                : 'text-slate-500 hover:bg-white/40 hover:text-slate-600'
+                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/10 border border-indigo-500/20'
+                : 'text-slate-400 hover:bg-slate-850 hover:text-slate-200'
             }`}
           >
             <Award className="w-4 h-4" />
@@ -195,13 +195,13 @@ export default function App() {
       </main>
 
       {/* Humble Standard Visual Footer */}
-      <footer className="bg-white border-t border-slate-100 py-6 text-center text-xs text-slate-400">
+      <footer className="bg-[#090d16] border-t border-slate-900 py-6 text-center text-xs text-slate-500">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <span>&copy; 2026 Database Normalization Studio. All rights reserved.</span>
           <div className="flex items-center gap-4">
-            <span className="hover:text-slate-500 transition cursor-pointer">Education Guidelines</span>
-            <span className="hover:text-slate-500 transition cursor-pointer">Security Code</span>
-            <span className="hover:text-slate-500 transition cursor-pointer">Contact Desk</span>
+            <span className="hover:text-slate-400 transition cursor-pointer">Education Guidelines</span>
+            <span className="hover:text-slate-400 transition cursor-pointer">Security Code</span>
+            <span className="hover:text-slate-400 transition cursor-pointer">Contact Desk</span>
           </div>
         </div>
       </footer>
