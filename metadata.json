@@ -1,0 +1,6 @@
+{
+  "name": "Database Normalization Studio",
+  "description": "An interactive, visual educational simulator and sandbox to master database normalization from 1NF to 3NF. Features a dynamic functional dependency engine, infinite randomized exercises, and interactive decomposition.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
